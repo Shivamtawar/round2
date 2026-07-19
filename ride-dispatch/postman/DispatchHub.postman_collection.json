@@ -1,0 +1,451 @@
+{
+  "info": {
+    "_postman_id": "b6f1e2d4-3a4c-4e2a-9c1a-dispatchhub0001",
+    "name": "DispatchHub API",
+    "description": "REST API collection for DispatchHub - Ride Dispatch & Driver Matching System. Import this alongside setting the `baseUrl` and `token` collection variables. Run 'Login (Rider)' or 'Login (Driver)' or 'Login (Admin)' first to auto-populate {{token}} via the request's test script.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "tripId", "value": "1", "type": "string" },
+    { "key": "driverId", "value": "1", "type": "string" },
+    { "key": "riderId", "value": "1", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (Rider)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newrider@dispatchhub.com\",\n  \"password\": \"Password123!\",\n  \"fullName\": \"Jordan Kim\",\n  \"phoneNumber\": \"+14155550199\",\n  \"role\": \"RIDER\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register (Driver)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newdriver@dispatchhub.com\",\n  \"password\": \"Password123!\",\n  \"fullName\": \"Taylor Reed\",\n  \"phoneNumber\": \"+14155550198\",\n  \"role\": \"DRIVER\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login (Rider)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('token', body.token);",
+                  "    pm.collectionVariables.set('riderId', body.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rider1@dispatchhub.com\",\n  \"password\": \"Password123!\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login (Driver)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('token', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"driver1@dispatchhub.com\",\n  \"password\": \"Password123!\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('token', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@dispatchhub.com\",\n  \"password\": \"Password123!\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Trips",
+      "item": [
+        {
+          "name": "Estimate Fare",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/trips/estimate-fare", "host": ["{{baseUrl}}"], "path": ["trips", "estimate-fare"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickupLat\": 37.7749,\n  \"pickupLng\": -122.4194,\n  \"dropoffLat\": 37.8044,\n  \"dropoffLng\": -122.2711\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Request Trip (Rider)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('tripId', body.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/trips", "host": ["{{baseUrl}}"], "path": ["trips"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickupLat\": 37.7749,\n  \"pickupLng\": -122.4194,\n  \"pickupAddress\": \"1 Market St, San Francisco, CA\",\n  \"dropoffLat\": 37.8044,\n  \"dropoffLng\": -122.2711,\n  \"dropoffAddress\": \"Jack London Sq, Oakland, CA\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List All Trips (Admin)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/trips?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["trips"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" },
+                { "key": "status", "value": "COMPLETED", "disabled": true }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "My Trips (Rider)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/trips/my?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["trips", "my"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Driver's Trips",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/trips/driver/{{driverId}}?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["trips", "driver", "{{driverId}}"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Trip By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/trips/{{tripId}}", "host": ["{{baseUrl}}"], "path": ["trips", "{{tripId}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Accept Trip (Driver)",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/trips/{{tripId}}/accept", "host": ["{{baseUrl}}"], "path": ["trips", "{{tripId}}", "accept"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Arrived (Driver)",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/trips/{{tripId}}/arrive", "host": ["{{baseUrl}}"], "path": ["trips", "{{tripId}}", "arrive"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Start Trip (Driver)",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/trips/{{tripId}}/start", "host": ["{{baseUrl}}"], "path": ["trips", "{{tripId}}", "start"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Complete Trip (Driver)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/trips/{{tripId}}/complete", "host": ["{{baseUrl}}"], "path": ["trips", "{{tripId}}", "complete"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"finalFare\": 19.10\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Trip",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/trips/{{tripId}}/cancel", "host": ["{{baseUrl}}"], "path": ["trips", "{{tripId}}", "cancel"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Rider changed plans\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Review (Rider) - 501 not implemented",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/trips/{{tripId}}/review", "host": ["{{baseUrl}}"], "path": ["trips", "{{tripId}}", "review"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Smooth ride, very punctual driver.\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Drivers",
+      "item": [
+        {
+          "name": "List Drivers (Admin/Driver)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/drivers?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["drivers"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" },
+                { "key": "status", "value": "AVAILABLE", "disabled": true }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Driver By Id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/drivers/{{driverId}}", "host": ["{{baseUrl}}"], "path": ["drivers", "{{driverId}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "My Driver Profile",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/drivers/me", "host": ["{{baseUrl}}"], "path": ["drivers", "me"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Availability (Driver)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/drivers/me/availability", "host": ["{{baseUrl}}"], "path": ["drivers", "me", "availability"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"AVAILABLE\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Location (Driver)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/drivers/me/location", "host": ["{{baseUrl}}"], "path": ["drivers", "me", "location"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 37.7752,\n  \"lng\": -122.4189\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Vehicle Profile (Driver)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/drivers/me/profile", "host": ["{{baseUrl}}"], "path": ["drivers", "me", "profile"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleMake\": \"Toyota\",\n  \"vehicleModel\": \"Camry\",\n  \"vehicleColor\": \"Silver\",\n  \"licensePlate\": \"7ABC123\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Nearby Drivers - 501 not implemented",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/drivers/nearby?lat=37.7749&lng=-122.4194&radiusKm=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["drivers", "nearby"],
+              "query": [
+                { "key": "lat", "value": "37.7749" },
+                { "key": "lng", "value": "-122.4194" },
+                { "key": "radiusKm", "value": "5" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Riders",
+      "item": [
+        {
+          "name": "My Rider Profile",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/riders/me", "host": ["{{baseUrl}}"], "path": ["riders", "me"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Rider By Id (Admin)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/riders/{{riderId}}", "host": ["{{baseUrl}}"], "path": ["riders", "{{riderId}}"] }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/dashboard-stats", "host": ["{{baseUrl}}"], "path": ["admin", "dashboard-stats"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Trips Per Driver Analytics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/admin/analytics/trips-per-driver",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "analytics", "trips-per-driver"],
+              "query": [
+                { "key": "from", "value": "2026-06-01T00:00:00Z", "disabled": true },
+                { "key": "to", "value": "2026-07-19T00:00:00Z", "disabled": true }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Force Cancel Trip - 501 not implemented",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/admin/trips/{{tripId}}/force-cancel", "host": ["{{baseUrl}}"], "path": ["admin", "trips", "{{tripId}}", "force-cancel"] }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
